@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBG GAMING | บริการเช่าเกม PS5 &amp; PC แท้ 100%</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070d1f;
+      --bg-card: #0f1b3d;
+      --bg-card-hover: #152552;
+      --bg-panel: #0b1430;
+      --royal-blue: #1d4ed8;
+      --royal-blue-light: #3b82f6;
+      --royal-blue-glow: rgba(59, 130, 246, 0.25);
+      --border-color: rgba(59, 130, 246, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --green-text: #34d399;
+      --green-border: rgba(16, 185, 129, 0.4);
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --red-text: #f87171;
+      --red-border: rgba(239, 68, 68, 0.4);
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fbbf24;
+      --amber-border: rgba(245, 158, 11, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: radial-gradient(circle at top center, #112254 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 13, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 4px 16px var(--royal-blue-glow);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: linear-gradient(to right, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--royal-blue-light);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal-blue), #1e40af);
+      border-color: var(--royal-blue-light);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--royal-blue-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--royal-blue-light), var(--royal-blue));
+      transform: translateY(-1px);
+    }
+
+    .btn-fb {
+      background: linear-gradient(135deg, #1877f2, #0d5bd6);
+      border-color: #60a5fa;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-fb:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Top Store Settings Panel (Isolated open/close) */
+    #topSettingsPanel {
+      background: var(--bg-panel);
+      border: 1px solid var(--royal-blue-light);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    #topSettingsPanel.is-closed {
+      display: none !important;
+    }
+
+    #topSettingsPanel.is-open {
+      display: block !important;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .settings-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close-panel {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-close-panel:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fff;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="url"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(7, 13, 31, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="url"]:focus {
+      border-color: var(--royal-blue-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--green-text);
+      min-height: 20px;
+    }
+
+    /* Quick Search & Filter Bar */
+    .search-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-top {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      padding-left: 36px;
+      padding-right: 34px;
+      height: 42px;
+      font-size: 0.92rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(7, 13, 31, 0.65);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: var(--royal-blue-light);
+      color: #fff;
+    }
+
+    .pill.active {
+      background: var(--royal-blue);
+      border-color: var(--royal-blue-light);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--royal-blue);
+      color: #fff;
+    }
+
+    /* 3-Column Game Grid */
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .games-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Clean Game Card (Cover + Shop ID Status + Personal ID Status + Price) */
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--royal-blue-light);
+      background: var(--bg-card-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060b19;
+      overflow: hidden;
+    }
+
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .game-card:hover .card-cover img {
+      transform: scale(1.04);
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .status-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 13, 31, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+    }
+
+    .id-label {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-free {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .status-busy {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .status-closed {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .card-prices {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .price-tag {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .click-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Rental Details Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0d1838;
+      border: 1px solid var(--royal-blue-light);
+      border-radius: 18px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050914;
+    }
+
+    .modal-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(7, 13, 31, 0.85);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(7, 13, 31, 0.55);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .package-grid { grid-template-columns: 1fr; }
+    }
+
+    .pkg-card {
+      background: rgba(7, 13, 31, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .pkg-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pkg-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pkg-opt-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pkg-opt-btn.selected {
+      background: var(--royal-blue);
+      border-color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .modal-chat-box {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 14px;
+    }
+
+    /* Bottom Footer & Page Link Settings (Separated from Top Settings) */
+    footer {
+      margin-top: 40px;
+      background: #050917;
+      border-top: 1px solid var(--border-color);
+      padding: 26px 20px 34px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .footer-page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-page-card h3 {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .footer-page-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom-settings {
+      background: rgba(15, 27, 61, 0.55);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-bottom-settings h4 {
+      font-size: 0.9rem;
+      color: #93c5fd;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-logo" id="storeLogoPreview">TBG</div>
+        <div class="brand-text">
+          <h1>TBG GAMING</h1>
+          <p>บริการเช่าเกม PS5 &amp; PC แท้ 100% ปลอดภัย ไม่ล็อคเครื่อง</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn" id="headerToggleSettingsBtn">⚙️ ตั้งค่าร้าน &amp; ชีต</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Top Settings Panel (CSV + Game Rental Chat Link + Store Logo) -->
+    <section id="topSettingsPanel" class="is-closed" aria-label="ตั้งค่าร้านด้านบน">
+      <div class="settings-header">
+        <h2>⚙️ ตั้งค่าข้างบน: ฐานข้อมูลชีต &amp; ลิงก์แชทเช่าเกม</h2>
+        <button type="button" class="btn-close-panel" id="closeTopSettingsBtn">✕ ปิดตั้งค่า</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="field-group">
+          <label for="csvUrlInput">1. ลิงก์ CSV จาก Google Sheet (Publish to web)</label>
+          <div class="input-row">
+            <input type="url" id="csvUrlInput" placeholder="วางลิงก์ Google Sheet (output=csv หรือลิงก์แชร์)..." />
+            <button type="button" class="btn btn-primary" id="saveCsvBtn">โหลดชีต</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="fbChatInput">2. ลิงก์แชทเช่าเกมหลัก (m.me/... สำหรับกดทักเช่าเกม)</label>
+          <div class="input-row">
+            <input type="url" id="fbChatInput" placeholder="https://m.me/tbgamingrental" />
+            <button type="button" class="btn btn-primary" id="saveFbChatBtn">บันทึกแชท</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="storeLogoInput">3. ลิงก์รูปโลโก้ร้าน (ไม่บังคับ)</label>
+          <div class="input-row">
+            <input type="url" id="storeLogoInput" placeholder="วางลิงก์รูปภาพ .png / .jpg..." />
+            <button type="button" class="btn" id="saveLogoBtn">ใช้โลโก้</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-toast" id="topSettingsStatus"></div>
+    </section>
+
+    <!-- Quick Search & New Games Filter -->
+    <section class="search-section" aria-label="ค้นหาเกม">
+      <div class="search-top">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="ค้นหาชื่อเกม เช่น Crimson Desert, Monster Hunter, Silent Hill..." />
+          <button type="button" class="clear-search" id="clearSearchBtn" title="ล้างคำค้นหา">✕</button>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-filter="all">🎮 เกมทั้งหมด</button>
+        <button type="button" class="pill" data-filter="new">🔥 เกมใหม่ (NEW)</button>
+        <button type="button" class="pill" data-filter="shop_free">✅ ID ร้าน ว่าง</button>
+        <button type="button" class="pill" data-filter="personal_free">✅ ID ตัวเอง ว่าง</button>
+      </div>
+
+      <div class="quick-chips" id="quickChipsContainer">
+        <span>ค้นหาเร็ว:</span>
+      </div>
+    </section>
+
+    <!-- Grid Status -->
+    <div class="grid-header">
+      <span id="resultCountText">กำลังโหลดรายการเกม...</span>
+      <span id="dataSourceBadge">ข้อมูลตัวอย่างพร้อมใช้งาน</span>
+    </div>
+
+    <!-- 3-Column Game Grid -->
+    <section class="games-grid" id="gamesGrid"></section>
+  </main>
+
+  <!-- Game Rental Details Modal -->
+  <div class="modal-backdrop" id="rentalModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-cover">
+        <img id="modalCoverImg" src="" alt="Game Cover" />
+        <button type="button" class="modal-close" id="closeModalBtn" title="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-content">
+        <h3 class="modal-title" id="modalGameTitle">ชื่อเกม</h3>
+        <p class="modal-desc" id="modalGameDesc">รายละเอียดเกม</p>
+
+        <div class="package-grid">
+          <!-- Shop ID Box -->
+          <div class="pkg-card">
+            <div class="pkg-head">
+              <span>🏪 ID ร้าน</span>
+              <span class="status-badge" id="modalShopStatus">ว่าง</span>
+            </div>
+            <div class="pkg-date" id="modalShopDate">คิวว่าง: ว่างพร้อมเช่า</div>
+            <div class="pkg-options" id="modalShopOptions"></div>
+          </div>
+
+          <!-- Personal ID Box -->
+          <div class="pkg-card">
+            <div class="pkg-head">
+              <span>👤 ID ตัวเอง</span>
+              <span class="status-badge" id="modalPersonalStatus">ว่าง</span>
+            </div>
+            <div class="pkg-date" id="modalPersonalDate">คิวว่าง: ว่างพร้อมเช่า</div>
+            <div class="pkg-options" id="modalPersonalOptions"></div>
+          </div>
+        </div>
+
+        <!-- Per-Game or Store Chat Link Input inside Modal -->
+        <div class="modal-chat-box">
+          <label for="modalGameChatInput" style="font-size:0.8rem; color:#93c5fd;">
+            💬 ลิงก์แชท Facebook สำหรับเกมนี้ (แก้ไขเฉพาะเกมนี้ได้):
+          </label>
+          <div class="input-row">
+            <input type="url" id="modalGameChatInput" placeholder="https://m.me/tbgamingrental" />
+            <button type="button" class="btn" id="saveModalChatBtn">บันทึกลิงก์</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="copyOrderBtn">📋 คัดลอกข้อความเช่า</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-fb" id="chatOrderBtn">💬 ทักแชทเช่าเกมนี้</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer (Separated Page Link & Bottom Page Settings) -->
+  <footer id="bottomFooter">
+    <div class="footer-inner">
+      <div class="footer-page-card">
+        <h3>📘 ติดตามหน้าเพจ TBG GAMING</h3>
+        <p>อัปเดตเกมเข้าใหม่ โปรโมชั่นเช่ารายเดือน และรีวิวจากลูกค้าจริงได้ที่หน้าเพจหลักของร้าน</p>
+        <div>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="btn btn-fb" id="footerFbPageBtn">
+            🌐 ไปที่หน้าเพจ Facebook ร้าน
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-settings">
+        <h4>🔧 ตั้งค่าเพจข้างล่าง (แยกส่วนจากตั้งค่าชีตด้านบน)</h4>
+        <div class="field-group">
+          <label for="fbPageInput">ลิงก์หน้าเพจ Facebook (facebook.com/...)</label>
+          <div class="input-row">
+            <input type="url" id="fbPageInput" placeholder="https://www.facebook.com/tbgamingrental" />
+            <button type="button" class="btn btn-primary" id="saveFbPageBtn">บันทึกลิงก์เพจ</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="btn" id="jumpToTopSettingsBtn">⬆️ เปิดตั้งค่าชีต/แชทด้านบน</button>
+          <a href="#top" class="btn">🔍 กลับขึ้นไปค้นหาเกม</a>
+        </div>
+        <div class="status-toast" id="bottomSettingsStatus"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Storage Keys
+    const KEYS = {
+      CSV_URL: 'tbg_gaming_csv_url',
+      FB_CHAT: 'tbg_gaming_fb_chat_link',
+      FB_PAGE: 'tbg_gaming_fb_page_link',
+      STORE_LOGO: 'tbg_gaming_store_logo',
+      GAME_CHATS: 'tbg_gaming_per_game_chats'
+    };
+
+    // Default Fallback Values
+    const DEFAULTS = {
+      FB_CHAT: 'https://m.me/tbgamingrental',
+      FB_PAGE: 'https://www.facebook.com'
+    };
+
+    // Built-in Sample Catalog (works even without Game_ID column)
+    const SAMPLE_GAMES = [
+      {
+        title: 'Crimson Desert',
+        cover: 'https://image.api.playstation.com/vulcan/ap/rnd/202608/2006/e8f306c89efa555a13e4d3910dafda994a14b2355f342802.png',
+        statusShop: 'ว่าง',
+        statusPersonal: 'ว่าง',
+        priceShop15: '฿250',
+        priceShop30: '฿450',
+        pricePersonal15: '฿290',
+        pricePersonal30: '฿520',
+        dateShop: 'ว่างพร้อมเช่า',
+        datePersonal: 'ว่างพร้อมเช่า',
+        desc: 'แอ็กชันผจญภัย Open World ฟอร์มยักษ์ กราฟิกระดับ Next-Gen รองรับภาษาไทย',
+        chatLink: 'https://m.me/tbgamingrental',
+        show: 'แสดง',
+        sortOrder: 1,
+        isNew: true
+      },
+      {
+        title: 'Monster Hunter Wilds',
+        cover: 'https://image.api.playstation.com/vulcan/ap/rnd/202503/1402/6fc5ec85266e51e4c11fff2d6f4d20167f71fe68ae75152c.png',
+        statusShop: 'ว่าง',
+        statusPersonal: 'เต็ม',
+        priceShop15: '฿290',
+        priceShop30: '฿520',
+        pricePersonal15: '฿350',
+        pricePersonal30: '฿590',
+        dateShop: 'ว่างพร้อมเช่า',
+        datePersonal: 'ว่างวันที่ 10 ของเดือนถัดไป',
+        desc: 'ออกล่าในระบบนิเวศมีชีวิตแบบไดนามิก แอ็กชันสมจริง รองรับ Crossplay ทุกแพลตฟอร์ม',
+        chatLink: 'https://m.me/tbgamingrental',
+        show: 'แสดง',
+        sortOrder: 2,
+        isNew: true
+      },
+      {
+        title: 'Silent Hill 2 Remake',
+        cover: 'https://image.api.playstation.com/vulcan/ap/rnd/202210/2000/7cb6eP7FKb4PMq6ZnDDBAlzw.png',
+        statusShop: 'เต็ม',
+        statusPersonal: 'ว่าง',
+        priceShop15: '-',
+        priceShop30: '฿390',
+        pricePersonal15: '-',
+        pricePersonal30: '฿450',
+        dateShop: 'ว่างเร็วๆ นี้',
+        datePersonal: 'ว่างพร้อมเช่า',
+        desc: 'สุดยอดเกมสยองขวัญจิตวิทยา รีเมกด้วยขุมพลัง Unreal Engine 5 (เปิดเฉพาะแพ็กเกจ 30 วัน)',
+        chatLink: 'https://m.me/tbgamingrental',
+        show: 'แสดง',
+        sortOrder: 3,
+        isNew: true
+      },
+      {
+        title: 'Clair Obscur: Expedition 33',
+        cover: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg',
+        statusShop: 'ว่าง',
+        statusPersonal: 'ว่าง',
+        priceShop15: '฿220',
+        priceShop30: '฿400',
+        pricePersonal15: '฿260',
+        pricePersonal30: '฿460',
+        dateShop: 'ว่างพร้อมเช่า',
+        datePersonal: 'ว่างพร้อมเช่า',
+        desc: 'Turn-based RPG ยุคใหม่ ผสานระบบ Real-time Parry & Dodge งานศิลป์สุดประณีต',
+        chatLink: 'https://m.me/tbgamingrental',
+        show: 'แสดง',
+        sortOrder: 4,
+        isNew: false
+      }
+    ];
+
+    let allGames = [...SAMPLE_GAMES];
+    let activeFilter = 'all';
+    let currentModalGame = null;
+    let selectedPackage = { type: 'ID ร้าน', days: '30 วัน', price: '' };
+
+    // 1. Isolated Top Settings Panel Controls (Never blocked or reopened by saves)
+    function setSettingsOpen(isOpen) {
+      const panel = document.getElementById('topSettingsPanel');
+      const toggleBtn = document.getElementById('headerToggleSettingsBtn');
+      if (!panel) return;
+      if (isOpen) {
+        panel.classList.remove('is-closed');
+        panel.classList.add('is-open');
+        panel.style.display = 'block';
+        if (toggleBtn) toggleBtn.textContent = '✕ ซ่อนตั้งค่าร้าน';
+      } else {
+        panel.classList.remove('is-open');
+        panel.classList.add('is-closed');
+        panel.style.display = 'none';
+        if (toggleBtn) toggleBtn.textContent = '⚙️ ตั้งค่าร้าน & ชีต';
+      }
+    }
+
+    function openSettingsPanel() { setSettingsOpen(true); }
+    function closeSettingsPanel() { setSettingsOpen(false); }
+    function toggleSettingsPanel() {
+      const panel = document.getElementById('topSettingsPanel');
+      const currentlyOpen = panel && panel.classList.contains('is-open');
+      setSettingsOpen(!currentlyOpen);
+    }
+
+    // Normalize Google Sheet URL to CSV output
+    function normalizeSheetCsvUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+      if (url.includes('output=csv') || url.includes('format=csv')) return url;
+      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match && match[1]) {
+        const gidMatch = url.match(/gid=(\d+)/);
+        const gidPart = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv${gidPart}`;
+      }
+      return url;
+    }
+
+    // Robust CSV Parser
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = '';
+        } else if ((ch === '
+' || ch === '') && !inQuotes) {
+          if (ch === '' && next === '
+') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    function isHiddenPrice(val) {
+      const v = (val || '').trim();
+      return !v || v === '-' || v === '0' || v === '฿0' || v.toLowerCase() === 'none';
+    }
+
+    function getStatusClass(statusText) {
+      const s = (statusText || '').trim();
+      if (s.includes('ว่าง')) return 'status-free';
+      if (s.includes('เต็ม')) return 'status-busy';
+      return 'status-closed';
+    }
+
+    // Load CSV Data from Google Sheet
+    async function loadGamesFromCsv(url, showFeedback = false) {
+      const toast = document.getElementById('topSettingsStatus');
+      const badge = document.getElementById('dataSourceBadge');
+      const csvUrl = normalizeSheetCsvUrl(url);
+
+      if (!csvUrl) {
+        allGames = [...SAMPLE_GAMES];
+        if (badge) badge.textContent = 'ข้อมูลตัวอย่าง (ยังไม่ใส่ลิงก์ชีต)';
+        renderQuickChips();
+        renderGames();
+        return;
+      }
+
+      if (showFeedback && toast) toast.textContent = '⏳ กำลังดึงข้อมูลจาก Google Sheet...';
+
+      try {
+        const response = await fetch(csvUrl);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) throw new Error('ไม่พบข้อมูลในตาราง');
+
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const findCol = (names) => headers.findIndex(h => names.some(n => h.includes(n)));
+
+        const idxTitle = findCol(['game_title', 'title', 'ชื่อเกม']);
+        const idxCover = findCol(['cover_image', 'cover', 'image_url', 'รูป']);
+        const idxStatusShop = findCol(['status_shop', 'สถานะ_id_ร้าน']);
+        const idxStatusPers = findCol(['status_personal', 'สถานะ_id_ตัวเอง']);
+        const idxPShop15 = findCol(['price_shop_15']);
+        const idxPShop30 = findCol(['price_shop_30']);
+        const idxPPers15 = findCol(['price_personal_15']);
+        const idxPPers30 = findCol(['price_personal_30']);
+        const idxDateShop = findCol(['available_date_shop']);
+        const idxDatePers = findCol(['available_date_personal']);
+        const idxDesc = findCol(['description', 'รายละเอียด']);
+        const idxChat = findCol(['facebook_chat', 'chat_link']);
+        const idxShow = findCol(['show_on_web', 'show']);
+        const idxSort = findCol(['sort_order', 'sort']);
+
+        const parsed = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const title = idxTitle >= 0 ? r[idxTitle] : (r[0] || '');
+          if (!title) continue;
+
+          const showVal = idxShow >= 0 ? (r[idxShow] || 'แสดง') : 'แสดง';
+          if (showVal.includes('ซ่อน') || showVal.toLowerCase() === 'hide') continue;
+
+          const sortNum = idxSort >= 0 ? parseInt(r[idxSort], 10) || i : i;
+          const descVal = idxDesc >= 0 ? (r[idxDesc] || '') : '';
+          const isNewFlag = sortNum <= 3 || /new|เกมใหม่/i.test(descVal + ' ' + showVal);
+
+          parsed.push({
+            title,
+            cover: idxCover >= 0 && r[idxCover] ? r[idxCover] : 'https://placehold.co/640x360/0f1b3d/93c5fd?text=' + encodeURIComponent(title),
+            statusShop: idxStatusShop >= 0 && r[idxStatusShop] ? r[idxStatusShop] : 'ว่าง',
+            statusPersonal: idxStatusPers >= 0 && r[idxStatusPers] ? r[idxStatusPers] : 'ว่าง',
+            priceShop15: idxPShop15 >= 0 ? (r[idxPShop15] || '-') : '-',
+            priceShop30: idxPShop30 >= 0 ? (r[idxPShop30] || '-') : '-',
+            pricePersonal15: idxPPers15 >= 0 ? (r[idxPPers15] || '-') : '-',
+            pricePersonal30: idxPPers30 >= 0 ? (r[idxPPers30] || '-') : '-',
+            dateShop: idxDateShop >= 0 && r[idxDateShop] ? r[idxDateShop] : 'ว่างพร้อมเช่า',
+            datePersonal: idxDatePers >= 0 && r[idxDatePers] ? r[idxDatePers] : 'ว่างพร้อมเช่า',
+            desc: descVal || 'เล่นแท้ 100% ปลอดภัย ไม่ล็อคเครื่อง ทีมงานดูแลตลอดระยะเวลาเช่า',
+            chatLink: idxChat >= 0 ? (r[idxChat] || '') : '',
+            show: showVal,
+            sortOrder: sortNum,
+            isNew: isNewFlag
+          });
+        }
+
+        parsed.sort((a, b) => a.sortOrder - b.sortOrder);
+        allGames = parsed;
+        if (badge) badge.textContent = `ซิงก์ Google Sheet แล้ว (${allGames.length} เกม)`;
+        if (showFeedback && toast) toast.textContent = `✅ โหลดข้อมูลสำเร็จ (${allGames.length} เกม)`;
+      } catch (err) {
+        if (badge) badge.textContent = 'โหลดชีตไม่สำเร็จ (แสดงข้อมูลสำรอง)';
+        if (showFeedback && toast) toast.textContent = '⚠️ โหลดชีตไม่สำเร็จ กรุณาตรวจว่า Publish to web เป็น CSV แล้ว';
+      }
+
+      renderQuickChips();
+      renderGames();
+    }
+
+    // Render Quick Search Chips
+    function renderQuickChips() {
+      const container = document.getElementById('quickChipsContainer');
+      if (!container) return;
+      const newGames = allGames.filter(g => g.isNew).slice(0, 4);
+      const list = newGames.length ? newGames : allGames.slice(0, 4);
+
+      container.innerHTML = '<span>ค้นหาเร็ว:</span>';
+      list.forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = g.title;
+        btn.addEventListener('click', () => {
+          const input = document.getElementById('searchInput');
+          if (input.value === g.title) {
+            input.value = '';
+          } else {
+            input.value = g.title;
+          }
+          document.getElementById('clearSearchBtn').style.display = input.value ? 'block' : 'none';
+          renderGames();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // Format starting price summary for the card
+    function getCardPriceSummary(game) {
+      const prices = [game.priceShop15, game.priceShop30, game.pricePersonal15, game.pricePersonal30]
+        .filter(p => !isHiddenPrice(p));
+      if (!prices.length) return 'สอบถามราคา';
+      return `เริ่มต้น ${prices[0]}`;
+    }
+
+    // Render 3-Column Grid
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      const countText = document.getElementById('resultCountText');
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+
+      const filtered = allGames.filter(g => {
+        const matchQuery = !query || g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
+        if (!matchQuery) return false;
+        if (activeFilter === 'new') return g.isNew;
+        if (activeFilter === 'shop_free') return g.statusShop.includes('ว่าง');
+        if (activeFilter === 'personal_free') return g.statusPersonal.includes('ว่าง');
+        return true;
+      });
+
+      countText.textContent = `แสดง ${filtered.length} จาก ${allGames.length} เกม`;
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">ไม่พบเกมที่ค้นหา ลองเปลี่ยนคำค้นหาหรือกดเลือก "เกมทั้งหมด"</div>';
+        return;
+      }
+
+      filtered.forEach(game => {
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        card.innerHTML = `
+          <div class="card-cover">
+            <img src="${game.cover}" alt="${game.title}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f1b3d/93c5fd?text=TBG+GAMING'">
+            ${game.isNew ? '<span class="badge-new">NEW • เกมใหม่</span>' : ''}
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${game.title}</h3>
+            <div class="status-rows">
+              <div class="status-row">
+                <span class="id-label">🏪 ID ร้าน</span>
+                <span class="status-badge ${getStatusClass(game.statusShop)}">${game.statusShop}</span>
+              </div>
+              <div class="status-row">
+                <span class="id-label">👤 ID ตัวเอง</span>
+                <span class="status-badge ${getStatusClass(game.statusPersonal)}">${game.statusPersonal}</span>
+              </div>
+            </div>
+            <div class="card-prices">
+              <span class="price-tag">${getCardPriceSummary(game)}</span>
+              <span class="click-hint">คลิกดูรายละเอียด ▸</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openRentalModal(game));
+        grid.appendChild(card);
+      });
+    }
+
+    // Rental Details Modal
+    function getResolvedGameChatLink(game) {
+      const perGameMap = JSON.parse(localStorage.getItem(KEYS.GAME_CHATS) || '{}');
+      if (perGameMap[game.title]) return perGameMap[game.title];
+      if (game.chatLink && game.chatLink.trim()) return game.chatLink.trim();
+      return localStorage.getItem(KEYS.FB_CHAT) || DEFAULTS.FB_CHAT;
+    }
+
+    function updateModalChatHref() {
+      if (!currentModalGame) return;
+      const baseLink = (document.getElementById('modalGameChatInput').value || '').trim() || DEFAULTS.FB_CHAT;
+      const msg = `สนใจเช่าเกม: ${currentModalGame.title} | ประเภท: ${selectedPackage.type} | แพ็กเกจ: ${selectedPackage.days} (${selectedPackage.price})`;
+      const sep = baseLink.includes('?') ? '&' : '?';
+      document.getElementById('chatOrderBtn').href = `${baseLink}${sep}text=${encodeURIComponent(msg)}`;
+    }
+
+    function openRentalModal(game) {
+      currentModalGame = game;
+      document.getElementById('modalCoverImg').src = game.cover;
+      document.getElementById('modalGameTitle').textContent = game.title;
+      document.getElementById('modalGameDesc').textContent = game.desc;
+
+      const shopBadge = document.getElementById('modalShopStatus');
+      shopBadge.textContent = game.statusShop;
+      shopBadge.className = 'status-badge ' + getStatusClass(game.statusShop);
+      document.getElementById('modalShopDate').textContent = `คิวว่าง: ${game.dateShop}`;
+
+      const persBadge = document.getElementById('modalPersonalStatus');
+      persBadge.textContent = game.statusPersonal;
+      persBadge.className = 'status-badge ' + getStatusClass(game.statusPersonal);
+      document.getElementById('modalPersonalDate').textContent = `คิวว่าง: ${game.datePersonal}`;
+
+      // Build package buttons (auto-hides 15-day options when '-')
+      const shopOpts = document.getElementById('modalShopOptions');
+      const persOpts = document.getElementById('modalPersonalOptions');
+      shopOpts.innerHTML = '';
+      persOpts.innerHTML = '';
+
+      const options = [];
+      if (!isHiddenPrice(game.priceShop15)) options.push({ container: shopOpts, type: 'ID ร้าน', days: '15 วัน', price: game.priceShop15 });
+      if (!isHiddenPrice(game.priceShop30)) options.push({ container: shopOpts, type: 'ID ร้าน', days: '30 วัน', price: game.priceShop30 });
+      if (!isHiddenPrice(game.pricePersonal15)) options.push({ container: persOpts, type: 'ID ตัวเอง', days: '15 วัน', price: game.pricePersonal15 });
+      if (!isHiddenPrice(game.pricePersonal30)) options.push({ container: persOpts, type: 'ID ตัวเอง', days: '30 วัน', price: game.pricePersonal30 });
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pkg-opt-btn' + (idx === 0 ? ' selected' : '');
+        btn.innerHTML = `<span>${opt.days}</span><strong>${opt.price}</strong>`;
+        if (idx === 0) selectedPackage = { type: opt.type, days: opt.days, price: opt.price };
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pkg-opt-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedPackage = { type: opt.type, days: opt.days, price: opt.price };
+          updateModalChatHref();
+        });
+        opt.container.appendChild(btn);
+      });
+
+      document.getElementById('modalGameChatInput').value = getResolvedGameChatLink(game);
+      updateModalChatHref();
+      document.getElementById('rentalModal').classList.add('open');
+    }
+
+    function closeRentalModal() {
+      document.getElementById('rentalModal').classList.remove('open');
+    }
+
+    // Apply Saved Logo & Footer Page Link
+    function applyStoredPreferences() {
+      const savedCsv = localStorage.getItem(KEYS.CSV_URL) || '';
+      const savedChat = localStorage.getItem(KEYS.FB_CHAT) || DEFAULTS.FB_CHAT;
+      const savedPage = localStorage.getItem(KEYS.FB_PAGE) || DEFAULTS.FB_PAGE;
+      const savedLogo = localStorage.getItem(KEYS.STORE_LOGO) || '';
+
+      document.getElementById('csvUrlInput').value = savedCsv;
+      document.getElementById('fbChatInput').value = savedChat;
+      document.getElementById('fbPageInput').value = savedPage;
+      document.getElementById('storeLogoInput').value = savedLogo;
+      document.getElementById('footerFbPageBtn').href = savedPage;
+
+      const logoBox = document.getElementById('storeLogoPreview');
+      if (savedLogo) {
+        logoBox.innerHTML = `<img src="${savedLogo}" alt="TBG GAMING" onerror="this.parentElement.textContent='TBG'">`;
+      } else {
+        logoBox.textContent = 'TBG';
+      }
+
+      loadGamesFromCsv(savedCsv, false);
+    }
+
+    // Event Bindings
+    document.addEventListener('DOMContentLoaded', () => {
+      // Top Settings Open / Close
+      document.getElementById('headerToggleSettingsBtn').addEventListener('click', toggleSettingsPanel);
+      document.getElementById('closeTopSettingsBtn').addEventListener('click', closeSettingsPanel);
+
+      // Save CSV
+      document.getElementById('saveCsvBtn').addEventListener('click', () => {
+        const val = document.getElementById('csvUrlInput').value.trim();
+        localStorage.setItem(KEYS.CSV_URL, val);
+        loadGamesFromCsv(val, true);
+      });
+
+      // Save Default Rental Chat Link
+      document.getElementById('saveFbChatBtn').addEventListener('click', () => {
+        const val = document.getElementById('fbChatInput').value.trim() || DEFAULTS.FB_CHAT;
+        localStorage.setItem(KEYS.FB_CHAT, val);
+        document.getElementById('topSettingsStatus').textContent = '✅ บันทึกลิงก์แชทเช่าเกมเรียบร้อยแล้ว';
+      });
+
+      // Save Store Logo
+      document.getElementById('saveLogoBtn').addEventListener('click', () => {
+        const val = document.getElementById('storeLogoInput').value.trim();
+        localStorage.setItem(KEYS.STORE_LOGO, val);
+        const logoBox = document.getElementById('storeLogoPreview');
+        if (val) {
+          logoBox.innerHTML = `<img src="${val}" alt="TBG GAMING" onerror="this.parentElement.textContent='TBG'">`;
+        } else {
+          logoBox.textContent = 'TBG';
+        }
+        document.getElementById('topSettingsStatus').textContent = '✅ อัปเดตโลโก้ร้านเรียบร้อยแล้ว';
+      });
+
+      // Bottom Footer Facebook Page Link (Separated)
+      document.getElementById('saveFbPageBtn').addEventListener('click', () => {
+        const val = document.getElementById('fbPageInput').value.trim() || DEFAULTS.FB_PAGE;
+        localStorage.setItem(KEYS.FB_PAGE, val);
+        document.getElementById('footerFbPageBtn').href = val;
+        document.getElementById('bottomSettingsStatus').textContent = '✅ บันทึกลิงก์หน้าเพจ Facebook ด้านล่างเรียบร้อยแล้ว';
+      });
+
+      // Jump from footer to open top settings
+      document.getElementById('jumpToTopSettingsBtn').addEventListener('click', () => {
+        openSettingsPanel();
+        document.getElementById('topSettingsPanel').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Search & Filter Pills
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', () => {
+        clearBtn.style.display = searchInput.value ? 'block' : 'none';
+        renderGames();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        renderGames();
+      });
+
+      document.querySelectorAll('.pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeFilter = pill.dataset.filter;
+          renderGames();
+        });
+      });
+
+      // Modal Controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeRentalModal);
+      document.getElementById('rentalModal').addEventListener('click', (e) => {
+        if (e.target.id === 'rentalModal') closeRentalModal();
+      });
+
+      document.getElementById('saveModalChatBtn').addEventListener('click', () => {
+        if (!currentModalGame) return;
+        const val = document.getElementById('modalGameChatInput').value.trim();
+        const perGameMap = JSON.parse(localStorage.getItem(KEYS.GAME_CHATS) || '{}');
+        if (val) {
+          perGameMap[currentModalGame.title] = val;
+        } else {
+          delete perGameMap[currentModalGame.title];
+        }
+        localStorage.setItem(KEYS.GAME_CHATS, JSON.stringify(perGameMap));
+        updateModalChatHref();
+        alert('บันทึกลิงก์แชทสำหรับเกม ' + currentModalGame.title + ' เรียบร้อยแล้ว');
+      });
+
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        if (!currentModalGame) return;
+        const text = `สนใจเช่าเกม: ${currentModalGame.title}
+ประเภท: ${selectedPackage.type}
+แพ็กเกจ: ${selectedPackage.days} (${selectedPackage.price})`;
+        navigator.clipboard.writeText(text).then(() => {
+          alert('คัดลอกข้อความสั่งเช่าแล้ว:
+' + text);
+        });
+      });
+
+      applyStoredPreferences();
+    });
+  </script>
+</body>
+</html>
