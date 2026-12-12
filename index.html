@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/main/logo.jpg" />
-  <title>TBG GAMING | บริการเช่าเกม PS5 &amp; PC แท้ 100%</title>
+  <title>TBG GAMING | บริการเช่า ID PS 5 15/30 วัน ราคาเป็นมิตร</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -125,12 +125,15 @@
     .brand-text p {
       font-size: 0.78rem;
       color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 2px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -624,7 +627,7 @@
 
     .modal-actions .btn {
       flex: 1;
-      min-width: 160px;
+      min-width: 150px;
       padding: 11px 14px;
     }
 
@@ -690,11 +693,12 @@
         <div class="brand-logo"><img src="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/main/logo.jpg" alt="TBG GAMING Logo" /></div>
         <div class="brand-text">
           <h1>TBG <span class="gaming-sub">GAMING</span></h1>
-          <p>บริการเช่าเกม PS5 &amp; PC แท้ 100% ปลอดภัย ไม่ล็อคเครื่อง</p>
+          <p>บริการเช่า ID PS 5 15/30 วัน ราคาเป็นมิตร<br>TBG Gaming ยินดีพร้อมบริการ</p>
         </div>
       </a>
       <div class="header-actions">
         <a href="https://m.me/829269523613589" target="_blank" rel="noopener noreferrer" class="btn btn-fb">💬 ทักแชทเช่าเกม</a>
+        <a href="https://m.me/tar.khan.theph" target="_blank" rel="noopener noreferrer" class="btn">👤 ทักแชทส่วนตัว</a>
       </div>
     </div>
   </header>
@@ -769,6 +773,7 @@
         <div class="modal-actions">
           <button type="button" class="btn" id="copyOrderBtn">📋 คัดลอกข้อความเช่า</button>
           <a href="https://m.me/829269523613589" target="_blank" rel="noopener noreferrer" class="btn btn-fb" id="chatOrderBtn">💬 ทักแชทเช่าเกมนี้</a>
+          <a href="https://m.me/tar.khan.theph" target="_blank" rel="noopener noreferrer" class="btn" id="personalChatOrderBtn">👤 ทักแชทส่วนตัว</a>
         </div>
       </div>
     </div>
@@ -786,6 +791,9 @@
           <a href="https://www.facebook.com/share/186jJGaLAn/" target="_blank" rel="noopener noreferrer" class="btn btn-fb">
             🌐 ไปที่หน้าเพจ Facebook ร้าน
           </a>
+          <a href="https://m.me/tar.khan.theph" target="_blank" rel="noopener noreferrer" class="btn">
+            👤 ทักแชทส่วนตัว
+          </a>
           <a href="#top" class="btn">⬆️ กลับขึ้นด้านบน</a>
         </div>
       </div>
@@ -797,6 +805,7 @@
     const CONFIG = {
       CSV_URL: 'https://docs.google.com/spreadsheets/d/1VcYMTuIQu4NVkK6DyQIXwXxZAaPPb5I4zl7VU_SNpxc/gviz/tq?tqx=out:csv&sheet=Web_Catalog',
       FB_CHAT: 'https://m.me/829269523613589',
+      FB_PERSONAL_CHAT: 'https://m.me/tar.khan.theph',
       FB_PAGE: 'https://www.facebook.com/share/186jJGaLAn/'
     };
 
@@ -1065,6 +1074,10 @@
       const msg = `สนใจเช่าเกม: ${currentModalGame.title} | ประเภท: ${selectedPackage.type} | แพ็กเกจ: ${selectedPackage.days} (${selectedPackage.price})`;
       const sep = baseLink.includes('?') ? '&' : '?';
       document.getElementById('chatOrderBtn').href = `${baseLink}${sep}text=${encodeURIComponent(msg)}`;
+
+      const personalLink = CONFIG.FB_PERSONAL_CHAT;
+      const pSep = personalLink.includes('?') ? '&' : '?';
+      document.getElementById('personalChatOrderBtn').href = `${personalLink}${pSep}text=${encodeURIComponent(msg)}`;
     }
 
     function openRentalModal(game) {
