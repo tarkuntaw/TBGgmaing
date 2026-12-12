@@ -277,29 +277,71 @@
       font-weight: 600;
     }
 
-    .quick-chips {
+    /* Beginner Guide Collapsible */
+    .beginner-guide-wrap {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .beginner-toggle-btn {
+      align-self: flex-start;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 146, 60, 0.65);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(234, 88, 12, 0.28));
+      color: #fdba74;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
     }
 
-    .chip {
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-family: inherit;
-    }
-
-    .chip:hover, .chip.active {
-      background: var(--royal-blue);
+    .beginner-toggle-btn:hover {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.35), rgba(234, 88, 12, 0.42));
       color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .beginner-guide-box {
+      display: none;
+      background: rgba(7, 13, 31, 0.88);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .beginner-guide-box.open {
+      display: block;
+    }
+
+    .beginner-guide-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fb923c;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .beginner-guide-item {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 3px solid rgba(251, 146, 60, 0.55);
+    }
+
+    .orange-highlight {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fb923c;
     }
 
     /* 3-Column Game Grid */
@@ -735,8 +777,23 @@
         <button type="button" class="pill" data-filter="personal_free">✅ ID ตัวเอง ว่าง</button>
       </div>
 
-      <div class="quick-chips" id="quickChipsContainer">
-        <span>ค้นหาเร็ว:</span>
+      <!-- Collapsible Beginner Guide -->
+      <div class="beginner-guide-wrap">
+        <button type="button" class="beginner-toggle-btn" id="beginnerToggleBtn" aria-expanded="false">
+          📖 มือใหม่อ่านตรงนี้ก่อน <span id="beginnerArrow">▾</span>
+        </button>
+        <div class="beginner-guide-box" id="beginnerGuideBox">
+          <div class="beginner-guide-title">มือใหม่ไม่เคยเช่า ID อ่านก่อน👇👇</div>
+          <p>
+            บริการเช่า ID ของร้านคือการนำ ID ที่มีเกม มา Login ในเครื่องผ่าน QR Code ซึ่งปลอดภัย 100% เหมาะสำหรับลูกค้าไม่อยากซื้อเกมเอง และมีเวลาเล่นเกม ร้านจะมีให้เลือกเช่า 2 แบบคือ
+          </p>
+          <div class="beginner-guide-item">
+            <span class="orange-highlight">การเล่นใน ID ร้าน</span> หากหมดอายุเช่า ลบ ID แล้ว SAVE จะลบไปด้วยครับ จะกลับมาเล่น Save เดิมไม่ได้ และต้องต่อเน็ตตลอดเวลา ราคาจะถูกกว่า
+          </div>
+          <div class="beginner-guide-item">
+            <span class="orange-highlight">การเล่นใน ID ตัวเอง</span> ใช้ ID ลูกค้าเล่น Save กับถ้วย จะอยู่ที่เครื่องและ ID ลูกค้า แค่ใช้สิทธ์ จาก ID ของร้านไปเล่นในเครื่องของลูกค้า
+          </div>
+        </div>
       </div>
     </section>
 
@@ -999,31 +1056,7 @@
         if (badge) badge.textContent = 'คลังเกมพร้อมให้บริการ';
       }
 
-      renderQuickChips();
       renderGames();
-    }
-
-    // Render Quick Search Chips
-    function renderQuickChips() {
-      const container = document.getElementById('quickChipsContainer');
-      if (!container) return;
-      const newGames = allGames.filter(g => g.isNew).slice(0, 4);
-      const list = newGames.length ? newGames : allGames.slice(0, 4);
-
-      container.innerHTML = '<span>ค้นหาเร็ว:</span>';
-      list.forEach(g => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip';
-        btn.textContent = g.title;
-        btn.addEventListener('click', () => {
-          const input = document.getElementById('searchInput');
-          input.value = (input.value === g.title) ? '' : g.title;
-          document.getElementById('clearSearchBtn').style.display = input.value ? 'block' : 'none';
-          renderGames();
-        });
-        container.appendChild(btn);
-      });
     }
 
     function getCardPriceSummary(game) {
@@ -1157,6 +1190,17 @@
 
     // Event Bindings
     document.addEventListener('DOMContentLoaded', () => {
+      const beginnerBtn = document.getElementById('beginnerToggleBtn');
+      const beginnerBox = document.getElementById('beginnerGuideBox');
+      const beginnerArrow = document.getElementById('beginnerArrow');
+      if (beginnerBtn && beginnerBox) {
+        beginnerBtn.addEventListener('click', () => {
+          const isOpen = beginnerBox.classList.toggle('open');
+          beginnerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (beginnerArrow) beginnerArrow.textContent = isOpen ? '▴' : '▾';
+        });
+      }
+
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
 
