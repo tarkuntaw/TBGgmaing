@@ -489,7 +489,7 @@
       overflow: hidden;
     }
 
-    .card-cover img {
+    .card-cover img.cover-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -497,17 +497,27 @@
       transition: transform 0.35s ease;
     }
 
-    .game-card:hover .card-cover img {
+    .game-card:hover .card-cover img.cover-img {
       transform: scale(1.04);
     }
 
     .card-badges {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 6px;
+      left: 6px;
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .thai-logo-badge {
+      height: 68px;
+      width: auto;
+      display: block;
+      margin: -14px 0 -14px -14px;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
     }
 
     .badge-new {
@@ -650,12 +660,23 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #050914;
+      overflow: hidden;
     }
 
-    .modal-cover img {
+    .modal-cover img.modal-cover-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .modal-thai-logo {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      height: 82px;
+      width: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+      display: none;
     }
 
     .modal-close {
@@ -858,7 +879,7 @@
   </header>
 
   <main id="top">
-    <!-- Quick Search & New Games Filter -->
+    <!-- Quick Search & Filter Bar -->
     <section class="search-section" aria-label="ค้นหาเกม">
       <div class="search-top">
         <div class="search-box">
@@ -871,6 +892,7 @@
       <div class="filter-pills">
         <button type="button" class="pill active" data-filter="all">🎮 เกมทั้งหมด</button>
         <button type="button" class="pill" data-filter="new">🔥 เกมใหม่ (NEW)</button>
+        <button type="button" class="pill" data-filter="thaisub">🇹🇭 มีภาษาไทย</button>
         <button type="button" class="pill" data-filter="bundle">📦 Bundle รวมเกม</button>
         <button type="button" class="pill" data-filter="shop_free">✅ ID ร้าน ว่าง</button>
         <button type="button" class="pill" data-filter="personal_free">✅ ID ตัวเอง ว่าง</button>
@@ -910,7 +932,8 @@
   <div class="modal-backdrop" id="rentalModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-cover">
-        <img id="modalCoverImg" src="" alt="Game Cover" />
+        <img id="modalCoverImg" class="modal-cover-img" src="" alt="Game Cover" />
+        <img id="modalThaiLogo" class="modal-thai-logo" src="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/refs/heads/main/Thailogo.png" alt="รองรับภาษาไทย" />
         <button type="button" class="modal-close" id="closeModalBtn" title="ปิดหน้าต่าง">✕</button>
       </div>
       <div class="modal-content">
@@ -977,6 +1000,7 @@
     // Embedded Store Configuration (Hidden from UI)
     const CONFIG = {
       CSV_URL: 'https://docs.google.com/spreadsheets/d/1VcYMTuIQu4NVkK6DyQIXwXxZAaPPb5I4zl7VU_SNpxc/gviz/tq?tqx=out:csv&sheet=Web_Catalog',
+      THAI_LOGO_URL: 'https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/refs/heads/main/Thailogo.png',
       FB_CHAT: 'https://m.me/829269523613589',
       FB_PERSONAL_CHAT: 'https://m.me/tar.khan.theph',
       FB_PAGE: 'https://www.facebook.com/share/186jJGaLAn/'
@@ -999,6 +1023,7 @@
         chatLink: 'https://m.me/829269523613589',
         show: 'แสดง',
         sortOrder: 1,
+        hasThaiSub: true,
         isNew: true,
         isBundle: false
       },
@@ -1017,6 +1042,7 @@
         chatLink: 'https://m.me/829269523613589',
         show: 'แสดง',
         sortOrder: 2,
+        hasThaiSub: true,
         isNew: true,
         isBundle: false
       }
@@ -1077,6 +1103,22 @@
       return 'status-closed';
     }
 
+    function checkHasThaiSub(rawVal, fallbackText) {
+      const v = (rawVal || '').trim().toLowerCase();
+      if (v) {
+        if (v === 'ไม่มี' || v === 'no' || v === 'false' || v === '0' || v === 'ไม่') {
+          return false;
+        }
+        if (v === 'มี' || v === 'yes' || v === 'true' || v === '1' || v.includes('ซับไทย') || v.includes('ภาษาไทย')) {
+          return true;
+        }
+      }
+      if (/ซับไทย|ซัพไทย|ซับภาษาไทย|ซัพภาษาไทย|ภาษาไทย|thai\s*sub/i.test(fallbackText || '')) {
+        return true;
+      }
+      return false;
+    }
+
     // Load CSV Data directly from Embedded Google Sheet URL
     async function loadGamesFromSheet() {
       const badge = document.getElementById('dataSourceBadge');
@@ -1104,6 +1146,7 @@
         const idxChat = findCol(['facebook_chat', 'chat_link']);
         const idxShow = findCol(['show_on_web', 'show']);
         const idxSort = findCol(['sort_order', 'sort']);
+        const idxThaiSub = findCol(['thai_sub', 'thai_subtitle', 'sub_th', 'ซับไทย', 'ซัพไทย', 'ซับภาษาไทย', 'ซัพภาษาไทย']);
 
         const parsed = [];
         for (let i = 1; i < rows.length; i++) {
@@ -1117,6 +1160,8 @@
           const rawSort = idxSort >= 0 ? parseInt(r[idxSort], 10) : NaN;
           const sortNum = !isNaN(rawSort) ? rawSort : i;
           const descVal = idxDesc >= 0 ? (r[idxDesc] || '') : '';
+          const rawThaiSubVal = idxThaiSub >= 0 ? (r[idxThaiSub] || '') : '';
+          const hasThai = checkHasThaiSub(rawThaiSubVal, title + ' ' + descVal);
           const fullRowText = r.join(' ');
           const isNewFlag = false;
           const isBundleFlag = /bundle|bunble|รวมเกม|มัดรวม|แพ็คสุดคุ้ม/i.test(title + ' ' + descVal + ' ' + showVal + ' ' + fullRowText);
@@ -1136,6 +1181,7 @@
             chatLink: idxChat >= 0 && r[idxChat] ? r[idxChat].trim() : CONFIG.FB_CHAT,
             show: showVal,
             sortOrder: sortNum,
+            hasThaiSub: hasThai,
             isNew: isNewFlag,
             isBundle: isBundleFlag
           });
@@ -1175,6 +1221,7 @@
         const matchQuery = !query || g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
         if (!matchQuery) return false;
         if (activeFilter === 'new') return g.isNew;
+        if (activeFilter === 'thaisub') return g.hasThaiSub;
         if (activeFilter === 'bundle') return g.isBundle;
         if (activeFilter === 'shop_free') return g.statusShop.includes('ว่าง');
         if (activeFilter === 'personal_free') return g.statusPersonal.includes('ว่าง');
@@ -1194,8 +1241,9 @@
         card.className = 'game-card';
         card.innerHTML = `
           <div class="card-cover">
-            <img src="${game.cover}" alt="${game.title}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f1b3d/93c5fd?text=TBG+GAMING'">
+            <img class="cover-img" src="${game.cover}" alt="${game.title}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f1b3d/93c5fd?text=TBG+GAMING'">
             <div class="card-badges">
+              ${game.hasThaiSub ? `<img class="thai-logo-badge" src="${CONFIG.THAI_LOGO_URL}" alt="มีภาษาไทย">` : ''}
               ${game.isNew ? '<span class="badge-new">NEW • เกมใหม่</span>' : ''}
               ${game.isBundle ? '<span class="badge-bundle">📦 BUNDLE รวมเกม</span>' : ''}
             </div>
@@ -1241,6 +1289,11 @@
       document.getElementById('modalCoverImg').src = game.cover;
       document.getElementById('modalGameTitle').textContent = game.title;
       document.getElementById('modalGameDesc').textContent = game.desc;
+
+      const modalThaiLogo = document.getElementById('modalThaiLogo');
+      if (modalThaiLogo) {
+        modalThaiLogo.style.display = game.hasThaiSub ? 'block' : 'none';
+      }
 
       const shopBadge = document.getElementById('modalShopStatus');
       shopBadge.textContent = game.statusShop;
