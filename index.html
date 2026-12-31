@@ -10,6 +10,15 @@
   <link rel="canonical" href="https://tbggaming.com/" />
   <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/main/logo.jpg" />
 
+  <!-- PWA / Add to Home Screen -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#070d1f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TBG GAMING" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/main/logo.jpg" />
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tbggaming.com/" />
@@ -334,6 +343,29 @@
     .btn-fb:hover {
       filter: brightness(1.08);
       transform: translateY(-1px);
+    }
+
+    /* Add to Home Screen Button */
+    .btn-install {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.92), rgba(234, 88, 12, 0.95));
+      border-color: #fdba74;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    }
+
+    .btn-install:hover {
+      filter: brightness(1.08);
+      border-color: #fed7aa;
+      transform: translateY(-1px);
+    }
+
+    .btn-install.installed {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #34d399;
+      box-shadow: none;
+      cursor: default;
     }
 
     .messenger-icon {
@@ -951,7 +983,7 @@
       margin-bottom: 6px;
     }
 
-    /* Rental Details Modal */
+    /* Rental Details Modal & iOS Install Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -977,6 +1009,63 @@
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .install-modal-box {
+      max-width: 430px;
+      padding: 22px;
+      position: relative;
+      border-color: rgba(251, 146, 60, 0.75);
+    }
+
+    .install-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-right: 34px;
+    }
+
+    .install-header img {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      border: 1.5px solid #fb923c;
+      object-fit: cover;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .install-step-item {
+      background: rgba(7, 13, 31, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .modal-cover {
@@ -1240,6 +1329,7 @@
       <div class="header-actions">
         <a href="https://m.me/829269523613589" target="_blank" rel="noopener noreferrer" class="btn btn-fb"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#fbMessengerGrad)" d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.405-1.869c.907.252 1.87.388 2.882.388 5.523 0 10-4.145 10-9.276C22 6.145 17.523 2 12 2z"/><path fill="#FFFFFF" d="M13.06 14.43l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg> ทักแชทเช่าเกม</a>
         <a href="https://m.me/tar.khan.theph" target="_blank" rel="noopener noreferrer" class="btn"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#fbMessengerGrad)" d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.405-1.869c.907.252 1.87.388 2.882.388 5.523 0 10-4.145 10-9.276C22 6.145 17.523 2 12 2z"/><path fill="#FFFFFF" d="M13.06 14.43l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg> ทักแชทส่วนตัว</a>
+        <button type="button" class="btn btn-install" id="headerInstallBtn">📲 เพิ่มลงหน้าจอหลัก</button>
       </div>
     </div>
   </header>
@@ -1379,6 +1469,22 @@
     </div>
   </div>
 
+  <!-- Add to Home Screen Guide Modal (for iOS / Manual Browsers) -->
+  <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true">
+    <div class="modal-box install-modal-box">
+      <button type="button" class="modal-close" id="closeInstallModalBtn" title="ปิดหน้าต่าง">✕</button>
+      <div class="install-header">
+        <img src="https://raw.githubusercontent.com/tarkuntaw/TBGgmaing/main/logo.jpg" alt="TBG GAMING Icon" />
+        <div>
+          <h3 style="font-size:1.1rem; color:#fb923c;">เพิ่มทางลัด TBG GAMING</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted);">เปิดเช็กคิวเกมว่างได้ทันทีจากหน้าจอมือถือ</p>
+        </div>
+      </div>
+      <div class="install-steps" id="installStepsBody"></div>
+      <button type="button" class="btn btn-install" id="confirmInstallModalBtn" style="width:100%;">รับทราบ</button>
+    </div>
+  </div>
+
   <!-- Clean Customer Footer -->
   <footer>
     <div class="footer-inner">
@@ -1388,6 +1494,7 @@
           <p>อัปเดตเกมเข้าใหม่ โปรโมชั่นเช่ารายเดือน และรีวิวจากลูกค้าจริงได้ที่หน้าเพจหลักของร้าน</p>
         </div>
         <div class="footer-actions">
+          <button type="button" class="btn btn-install" id="footerInstallBtn">📲 เพิ่มลงหน้าจอหลัก</button>
           <a href="https://www.facebook.com/share/186jJGaLAn/" target="_blank" rel="noopener noreferrer" class="btn btn-fb">
             🌐 ไปที่หน้าเพจ Facebook ร้าน
           </a>
@@ -1457,6 +1564,85 @@
     let activeFilter = 'all';
     let currentModalGame = null;
     let selectedPackage = { type: 'ID ร้าน', days: '30 วัน', price: '' };
+
+    // PWA Install / Add to Home Screen Handler
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    function setInstallButtonsInstalled() {
+      ['headerInstallBtn', 'footerInstallBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.textContent = '✅ เพิ่มลงหน้าจอแล้ว';
+          btn.classList.add('installed');
+        }
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      setInstallButtonsInstalled();
+    });
+
+    function openInstallGuideModal() {
+      const modal = document.getElementById('installGuideModal');
+      const stepsBody = document.getElementById('installStepsBody');
+      if (!modal || !stepsBody) return;
+
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        stepsBody.innerHTML = `
+          <div class="install-step-item"><span class="step-num">1</span><span>เปิดหน้าเว็บนี้ผ่านแอป <strong>Safari</strong> (หากเปิดผ่านแชท Messenger ให้กดจุด 3 จุดมุมขวา แล้วเลือก <strong>เปิดใน Safari</strong>)</span></div>
+          <div class="install-step-item"><span class="step-num">2</span><span>แตะปุ่ม <strong>แชร์ (รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆️)</strong> ที่แถบเมนูด้านล่าง</span></div>
+          <div class="install-step-item"><span class="step-num">3</span><span>เลื่อนลงมาแล้วแตะ <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong> จากนั้นกด <strong>เพิ่ม</strong> มุมขวาบน</span></div>
+        `;
+      } else if (isAndroid) {
+        stepsBody.innerHTML = `
+          <div class="install-step-item"><span class="step-num">1</span><span>แตะปุ่ม <strong>เมนูจุด 3 จุด (⋮)</strong> มุมขวาบนของเบราว์เซอร์ Chrome</span></div>
+          <div class="install-step-item"><span class="step-num">2</span><span>เลือกคำว่า <strong>"เพิ่มลงในหน้าจอหลัก"</strong> หรือ <strong>"ติดตั้งแอป" (Install app)</strong></span></div>
+          <div class="install-step-item"><span class="step-num">3</span><span>กดปุ่ม <strong>ติดตั้ง / เพิ่ม</strong> ไอคอนร้าน <strong>TBG GAMING</strong> จะไปอยู่ที่หน้าจอหลักทันที</span></div>
+        `;
+      } else {
+        stepsBody.innerHTML = `
+          <div class="install-step-item"><span class="step-num">1</span><span>กดปุ่ม <strong>เมนูของเบราว์เซอร์ (⋮)</strong> หรือไอคอนติดตั้งตรงแถบด้านบน</span></div>
+          <div class="install-step-item"><span class="step-num">2</span><span>เลือก <strong>"ติดตั้ง TBG GAMING"</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong></span></div>
+        `;
+      }
+
+      modal.classList.add('open');
+    }
+
+    async function handleAddToHomeScreen() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        setInstallButtonsInstalled();
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choiceResult = await deferredInstallPrompt.userChoice;
+        if (choiceResult && choiceResult.outcome === 'accepted') {
+          setInstallButtonsInstalled();
+        }
+        deferredInstallPrompt = null;
+      } else {
+        openInstallGuideModal();
+      }
+    }
 
     // Robust CSV Parser
     function parseCSV(text) {
@@ -2024,6 +2210,27 @@
 
     // Event Bindings
     document.addEventListener('DOMContentLoaded', () => {
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        setInstallButtonsInstalled();
+      }
+
+      const headerInstallBtn = document.getElementById('headerInstallBtn');
+      const footerInstallBtn = document.getElementById('footerInstallBtn');
+      if (headerInstallBtn) headerInstallBtn.addEventListener('click', handleAddToHomeScreen);
+      if (footerInstallBtn) footerInstallBtn.addEventListener('click', handleAddToHomeScreen);
+
+      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+      const confirmInstallModalBtn = document.getElementById('confirmInstallModalBtn');
+      const installGuideModal = document.getElementById('installGuideModal');
+      const closeInstallGuide = () => { if (installGuideModal) installGuideModal.classList.remove('open'); };
+      if (closeInstallModalBtn) closeInstallModalBtn.addEventListener('click', closeInstallGuide);
+      if (confirmInstallModalBtn) confirmInstallModalBtn.addEventListener('click', closeInstallGuide);
+      if (installGuideModal) {
+        installGuideModal.addEventListener('click', (e) => {
+          if (e.target.id === 'installGuideModal') closeInstallGuide();
+        });
+      }
+
       const wmImg = document.querySelector('.brand-wordmark-img');
       const wmShine = document.querySelector('.brand-wordmark-shine');
       if (wmImg && wmShine && wmImg.src) {
