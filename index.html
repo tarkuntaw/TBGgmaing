@@ -128,7 +128,6 @@
       line-height: 1.5;
     }
 
-    /* Screen-reader / SEO accessible helper */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -141,7 +140,6 @@
       border: 0;
     }
 
-    /* Sticky Header with Wallpaper.jpg */
     header {
       position: sticky;
       top: 0;
@@ -345,7 +343,6 @@
       transform: translateY(-1px);
     }
 
-    /* Add to Home Screen Button */
     .btn-install {
       background: linear-gradient(135deg, rgba(249, 115, 22, 0.92), rgba(234, 88, 12, 0.95));
       border-color: #fdba74;
@@ -384,7 +381,6 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
 
-    /* Main Container */
     main {
       flex: 1;
       max-width: 1200px;
@@ -393,7 +389,6 @@
       padding: 20px;
     }
 
-    /* Quick Search & Filter Bar */
     .search-section {
       background: rgba(15, 27, 61, 0.9);
       backdrop-filter: blur(6px);
@@ -492,7 +487,6 @@
       font-weight: 600;
     }
 
-    /* Beginner Guide Collapsible */
     .beginner-guide-wrap {
       display: flex;
       flex-direction: column;
@@ -559,7 +553,6 @@
       color: #fb923c;
     }
 
-    /* Coming Soon Auto-Carousel */
     .coming-soon-section {
       background: rgba(15, 27, 61, 0.9);
       backdrop-filter: blur(6px);
@@ -742,7 +735,6 @@
       .coming-soon-3d { animation: none; }
     }
 
-    /* 3-Column Game Grid */
     .grid-header {
       display: flex;
       justify-content: space-between;
@@ -767,7 +759,6 @@
       .games-grid { grid-template-columns: 1fr; }
     }
 
-    /* Clean Game Card */
     .game-card {
       background: rgba(15, 27, 61, 0.93);
       border: 1px solid var(--border-color);
@@ -933,7 +924,6 @@
       color: var(--text-muted);
     }
 
-    /* SEO Info & FAQ Section */
     .seo-info-section {
       margin-top: 32px;
       background: rgba(15, 27, 61, 0.9);
@@ -983,7 +973,6 @@
       margin-bottom: 6px;
     }
 
-    /* Rental Details Modal & iOS Install Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1229,6 +1218,26 @@
       transform: none !important;
     }
 
+    .btn-notify {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #fcd34d;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-notify:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-notify.subscribed {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #34d399;
+      box-shadow: none;
+    }
+
     .modal-actions {
       display: flex;
       gap: 10px;
@@ -1242,7 +1251,6 @@
       padding: 11px 14px;
     }
 
-    /* Clean Customer Footer */
     footer {
       margin-top: 32px;
       background: linear-gradient(180deg, rgba(0, 48, 135, 0.92) 0%, rgba(0, 31, 92, 0.98) 100%);
@@ -1299,6 +1307,21 @@
       color: var(--text-muted);
     }
   </style>
+  <!-- OneSignal Web Push SDK v16 -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.ONESIGNAL_APP_ID = "84351056-fad7-4077-b26d-bef72ddf6b10";
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      if (!window.ONESIGNAL_APP_ID || window.ONESIGNAL_APP_ID.includes("YOUR_")) return;
+      await OneSignal.init({
+        appId: window.ONESIGNAL_APP_ID,
+        serviceWorkerParam: { scope: "/" },
+        serviceWorkerPath: "sw.js",
+        notifyButton: { enable: false }
+      });
+    });
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1461,6 +1484,7 @@
         </div>
 
         <div class="modal-actions">
+          <button type="button" class="btn btn-notify" id="notifyAvailBtn" style="display:none; flex-basis:100%;">🔔 แจ้งเตือนเมื่อคิวนี้ว่าง</button>
           <button type="button" class="btn" id="copyOrderBtn">📋 คัดลอกข้อความเช่า</button>
           <a href="https://m.me/829269523613589" target="_blank" rel="noopener noreferrer" class="btn btn-fb" id="chatOrderBtn"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#fbMessengerGrad)" d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.405-1.869c.907.252 1.87.388 2.882.388 5.523 0 10-4.145 10-9.276C22 6.145 17.523 2 12 2z"/><path fill="#FFFFFF" d="M13.06 14.43l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg> ทักแชทเช่าเกมนี้</a>
           <a href="https://m.me/tar.khan.theph" target="_blank" rel="noopener noreferrer" class="btn" id="personalChatOrderBtn"><svg class="messenger-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#fbMessengerGrad)" d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.447 5.512 3.713 7.21V22l3.405-1.869c.907.252 1.87.388 2.882.388 5.523 0 10-4.145 10-9.276C22 6.145 17.523 2 12 2z"/><path fill="#FFFFFF" d="M13.06 14.43l-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8z"/></svg> ทักแชทส่วนตัว</a>
@@ -1508,7 +1532,6 @@
   </footer>
 
   <script>
-    // Embedded Store Configuration (Hidden from UI)
     const CONFIG = {
       CSV_URL: 'https://docs.google.com/spreadsheets/d/1VcYMTuIQu4NVkK6DyQIXwXxZAaPPb5I4zl7VU_SNpxc/gviz/tq?tqx=out:csv&sheet=Web_Catalog',
       SETTINGS_CSV_URL: 'https://docs.google.com/spreadsheets/d/1VcYMTuIQu4NVkK6DyQIXwXxZAaPPb5I4zl7VU_SNpxc/gviz/tq?tqx=out:csv&sheet=Settings_and_Guide',
@@ -1518,7 +1541,6 @@
       FB_PAGE: 'https://www.facebook.com/share/186jJGaLAn/'
     };
 
-    // Fallback Sample Catalog (used only if network fails)
     const SAMPLE_GAMES = [
       {
         title: 'Crimson Desert',
@@ -1565,7 +1587,6 @@
     let currentModalGame = null;
     let selectedPackage = { type: 'ID ร้าน', days: '30 วัน', price: '' };
 
-    // PWA Install / Add to Home Screen Handler
     let deferredInstallPrompt = null;
 
     if ('serviceWorker' in navigator) {
@@ -1644,7 +1665,6 @@
       }
     }
 
-    // Robust CSV Parser
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -1710,7 +1730,6 @@
       return false;
     }
 
-    // Load CSV Data directly from Embedded Google Sheet URL
     async function loadGamesFromSheet() {
       const badge = document.getElementById('dataSourceBadge');
       try {
@@ -1778,7 +1797,6 @@
           });
         }
 
-        // Pick top 3 games with highest sort_order as NEW (total 3 games)
         const top3ByHighestSort = [...parsed]
           .sort((a, b) => b.sortOrder - a.sortOrder)
           .slice(0, 3);
@@ -1795,7 +1813,6 @@
       renderGames();
     }
 
-    // Coming Soon Carousel (Settings_and_Guide Column E)
     let csImages = [];
     let csCurrentIndex = 0;
     let csTimer = null;
@@ -2039,7 +2056,6 @@
       return `เริ่มต้น ${prices[0]}`;
     }
 
-    // Render 3-Column Grid
     function renderGames() {
       const grid = document.getElementById('gamesGrid');
       const countText = document.getElementById('resultCountText');
@@ -2099,7 +2115,6 @@
       });
     }
 
-    // Rental Details Modal
     function isSelectedIdFull() {
       if (!currentModalGame) return false;
       const status = selectedPackage.type === 'ID ร้าน'
@@ -2108,15 +2123,47 @@
       return status.includes('เต็ม');
     }
 
+    function getSavedNotifySubs() {
+      try {
+        return JSON.parse(localStorage.getItem('tbg_notify_subs') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveNotifySub(key) {
+      const subs = getSavedNotifySubs();
+      subs[key] = true;
+      localStorage.setItem('tbg_notify_subs', JSON.stringify(subs));
+    }
+
     function updateModalChatHref() {
       if (!currentModalGame) return;
       const chatBtn = document.getElementById('chatOrderBtn');
       const personalChatBtn = document.getElementById('personalChatOrderBtn');
       const copyBtn = document.getElementById('copyOrderBtn');
       const fullAlert = document.getElementById('fullIdAlert');
+      const notifyBtn = document.getElementById('notifyAvailBtn');
 
       const isFull = isSelectedIdFull();
       if (fullAlert) fullAlert.classList.toggle('show', isFull);
+
+      if (notifyBtn) {
+        if (isFull) {
+          notifyBtn.style.display = 'inline-flex';
+          const subKey = `${currentModalGame.title}__${selectedPackage.type}`;
+          const isSubscribed = !!getSavedNotifySubs()[subKey];
+          if (isSubscribed) {
+            notifyBtn.textContent = `✅ ตั้งแจ้งเตือน ${selectedPackage.type} ไว้แล้ว`;
+            notifyBtn.classList.add('subscribed');
+          } else {
+            notifyBtn.textContent = `🔔 แจ้งเตือนเมื่อ ${selectedPackage.type} ว่าง`;
+            notifyBtn.classList.remove('subscribed');
+          }
+        } else {
+          notifyBtn.style.display = 'none';
+        }
+      }
 
       if (isFull) {
         chatBtn.classList.add('is-disabled');
@@ -2208,7 +2255,6 @@
       document.getElementById('rentalModal').classList.remove('open');
     }
 
-    // Event Bindings
     document.addEventListener('DOMContentLoaded', () => {
       if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
         setInstallButtonsInstalled();
@@ -2276,6 +2322,52 @@
       document.getElementById('rentalModal').addEventListener('click', (e) => {
         if (e.target.id === 'rentalModal') closeRentalModal();
       });
+
+      const notifyAvailBtn = document.getElementById('notifyAvailBtn');
+      if (notifyAvailBtn) {
+        notifyAvailBtn.addEventListener('click', async () => {
+          if (!currentModalGame) return;
+          const gameTitle = currentModalGame.title;
+          const idType = selectedPackage.type;
+          const tagKey = idType === 'ID ร้าน' ? 'notify_shop' : 'notify_personal';
+          const subKey = `${gameTitle}__${idType}`;
+
+          if (!window.ONESIGNAL_APP_ID || window.ONESIGNAL_APP_ID.includes('YOUR_')) {
+            alert('ระบบแจ้งเตือนกำลังอยู่ระหว่างเปิดใช้งาน กรุณาทักแชทเพจเพื่อฝากคิวได้เลยครับ');
+            return;
+          }
+
+          const ua = navigator.userAgent || '';
+          const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          if (isIOS && !isStandalone) {
+            alert('สำหรับ iPhone / iPad กรุณากดปุ่ม "📲 เพิ่มลงหน้าจอหลัก" ก่อน แล้วเปิดเว็บจากไอคอนบนหน้าจอเพื่อรับการแจ้งเตือนครับ');
+            openInstallGuideModal();
+            return;
+          }
+
+          notifyAvailBtn.textContent = '⏳ กำลังเปิดรับการแจ้งเตือน...';
+
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          OneSignalDeferred.push(async function(OneSignal) {
+            try {
+              const permission = await OneSignal.Notifications.requestPermission();
+              if (permission) {
+                await OneSignal.User.addTag(tagKey, gameTitle);
+                saveNotifySub(subKey);
+                notifyAvailBtn.textContent = `✅ ตั้งแจ้งเตือน ${idType} ไว้แล้ว`;
+                notifyAvailBtn.classList.add('subscribed');
+              } else {
+                notifyAvailBtn.textContent = `🔔 แจ้งเตือนเมื่อ ${idType} ว่าง`;
+                alert('กรุณากด "อนุญาต (Allow)" การแจ้งเตือนในเบราว์เซอร์ เพื่อรับแจ้งเตือนเมื่อเกมว่างครับ');
+              }
+            } catch (err) {
+              notifyAvailBtn.textContent = `🔔 แจ้งเตือนเมื่อ ${idType} ว่าง`;
+              alert('ไม่สามารถเปิดการแจ้งเตือนได้ในเบราว์เซอร์นี้ ลองเปิดผ่าน Chrome หรือ Safari ครับ');
+            }
+          });
+        });
+      }
 
       document.getElementById('copyOrderBtn').addEventListener('click', (e) => {
         if (!currentModalGame) return;
